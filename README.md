@@ -26,6 +26,8 @@ Abre `index.html` en Chrome, Edge o Firefox (doble clic) o usa la versión web. 
 
 En el móvil funciona en vertical y en horizontal: en horizontal, el tablero se ajusta a la altura de la pantalla y los controles quedan a su lado.
 
+**Por qué `sw.js` solo borra cachés que empiezan por `backgammonbase-`:** todas las webs publicadas en `rkarillo-tech.github.io` comparten el almacén del navegador. Antes, cada versión nueva de esta borraba también lo que guardaban las demás para funcionar sin conexión, como la lista de la compra. Si se cambia el nombre de la caché, tiene que seguir empezando así.
+
 ## Limitaciones
 
 El motor es heurístico, sin red neuronal: sirve para jugar y estudiar, pero no tiene la fuerza de GNU Backgammon o XG. Las decisiones de cubo son de dinero (en matches, aproximadas).

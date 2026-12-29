@@ -6,7 +6,8 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  /* Solo las cachés de esta web: las demás publicadas en la misma dirección tienen las suyas */
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("backgammonbase-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 /* «no-cache»: el navegador pregunta siempre al servidor si hay versión nueva en vez de usar su caché HTTP */
 const fresh = req => (req.mode === "navigate" ? new Request(req.url, { cache: "no-cache", credentials: "same-origin" }) : new Request(req, { cache: "no-cache" }));
